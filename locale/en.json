@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Session toolbar",
+    "description": "Adds three buttons left of the Windows minimize control: Find (search text in the current conversation), Refresh (quick flash, then a refreshed toast) and Restart (relaunches the client, then a restarted toast). Find also opens with Ctrl+F: it highlights rendered text in the current conversation, including message bodies, code blocks, tool calls and results, and attachment names; Enter / Shift+Enter move between matches, Esc closes and clears the highlights. The composer, buttons, titlebar and sidebar are not searched, at most 500 matches are shown, and only part of a very long conversation is searched. Only shown in the DSH Desktop Windows caption row."
+  },
+  "find": {
+    "button": "Find in conversation (Ctrl+F)",
+    "shortcut": "Ctrl+F",
+    "placeholder": "Find in conversation",
+    "idle": "Type to search",
+    "empty": "No matches",
+    "previous": "Previous match (Shift+Enter)",
+    "next": "Next match (Enter)",
+    "close": "Close find (Esc)",
+    "count": "{current} of {total}",
+    "truncated": "only the first {limit} matches are shown",
+    "scanTruncated": "conversation is large; only part of it was searched"
+  }
+}

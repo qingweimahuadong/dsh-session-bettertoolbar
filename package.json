@@ -1,0 +1,65 @@
+{
+  "name": "dsh-session-better-toolbar",
+  "version": "0.2.0",
+  "description": "A session toolbar in the DSH Desktop Windows titlebar: refresh, restart, and an in-conversation find bar that highlights every match and jumps between them. 在 DSH Desktop 标题栏加一个会话工具栏：刷新、重启，以及在当前对话里查找文字——全部命中高亮，可逐个跳转。",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "relaunch.ps1",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "deepseek-plugin",
+    "titlebar",
+    "refresh",
+    "restart",
+    "search",
+    "find",
+    "highlight",
+    "conversation",
+    "session",
+    "productivity",
+    "windows",
+    "desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qingweimahuadong/dsh-session-better-toolbar.git"
+  },
+  "homepage": "https://github.com/qingweimahuadong/dsh-session-better-toolbar#readme",
+  "bugs": {
+    "url": "https://github.com/qingweimahuadong/dsh-session-better-toolbar/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  }
+}

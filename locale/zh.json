@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "会话工具栏",
+    "description": "在 Windows 标题栏最小化按钮左侧加三个按钮：查找（在对话中搜索文本）、刷新（快速闪动并提示已刷新）和重启（重新启动客户端，启动后提示已重启）。查找也可按 Ctrl+F 打开：实时高亮当前对话里的消息正文、代码块、工具调用与结果、附件名等已渲染文本，Enter / Shift+Enter 上下跳转，Esc 关闭并清除高亮；不搜索输入框、按钮、标题栏和侧边栏，命中上限 500 处，长对话只搜索部分内容。只在 DSH Desktop 的 Windows 标题栏出现。"
+  },
+  "find": {
+    "button": "在对话中查找（Ctrl+F）",
+    "shortcut": "Ctrl+F",
+    "placeholder": "在对话中查找",
+    "idle": "输入内容开始查找",
+    "empty": "没有找到",
+    "previous": "上一处（Shift+Enter）",
+    "next": "下一处（Enter）",
+    "close": "关闭查找（Esc）",
+    "count": "第 {current} / 共 {total} 处",
+    "truncated": "仅显示前 {limit} 处",
+    "scanTruncated": "对话过长，仅搜索了部分内容"
+  }
+}

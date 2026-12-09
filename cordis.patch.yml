@@ -1,0 +1,6 @@
+# dsh-session-better-toolbar bundle patch: one Loader row for the package.
+# The buttons have no settings; the host half exposes /session-better-toolbar
+# routes and the client half draws them in the Windows caption row.
+- insert:
+    - id: session-better-toolbar
+      name: 'dsh-session-better-toolbar'
