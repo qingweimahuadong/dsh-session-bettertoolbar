@@ -1,5 +1,5 @@
 /**
- * dsh-session-better-toolbar —— 浏览器半区
+ * dsh-session-bettertoolbar —— 浏览器半区
  *
  * 在 Windows 标题栏的系统最小化按钮左侧画三个按钮：
  *   - 查找：打开/聚焦「在对话中查找」浮条（Ctrl+F），可在当前对话里搜索文本；
@@ -19,11 +19,11 @@
  * apply 与清理绝不抛。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-better-toolbar',
+  id: 'dsh-session-bettertoolbar',
   factory: () => {
-    const LOG = '[session-better-toolbar]'
-    const ROUTE = '/session-better-toolbar'
-    const REFRESH_KEY = 'dsh-session-better-toolbar:refresh-at'
+    const LOG = '[session-bettertoolbar]'
+    const ROUTE = '/session-bettertoolbar'
+    const REFRESH_KEY = 'dsh-session-bettertoolbar:refresh-at'
     const TOAST_MS = 2400
 
     /**
@@ -415,7 +415,7 @@ window.__ModuleLoader__.load({
         const response = await fetch(ROUTE + '/restart', {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'content-type': 'application/json', 'x-dsh-session-better-toolbar': '1' },
+          headers: { 'content-type': 'application/json', 'x-dsh-session-bettertoolbar': '1' },
           body: '{}'
         })
         const data = await response.json().catch(() => ({}))
@@ -457,7 +457,7 @@ window.__ModuleLoader__.load({
             fetch(ROUTE + '/ack', {
               method: 'POST',
               credentials: 'same-origin',
-              headers: { 'x-dsh-session-better-toolbar': '1' }
+              headers: { 'x-dsh-session-bettertoolbar': '1' }
             }).catch(() => {})
           }
         })

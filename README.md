@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-Package name: `dsh-session-better-toolbar`.
+Package name: `dsh-session-bettertoolbar`.
 
 Three Windows-style buttons immediately left of the system minimize control in the DSH Desktop titlebar: **Find**, **Refresh**, and **Restart**.
 
@@ -98,7 +98,7 @@ Restart does not modify DSH itself: the desktop app exposes no restart IPC to th
 
 ## Data and logs
 
-`<profile>/data/dsh-session-better-toolbar/` (the directory name comes from the plugin name in the host code):
+`<profile>/data/dsh-session-bettertoolbar/` (the directory name comes from the plugin name in the host code):
 
 - `boot.log`: host startup, route registration, restart requests;
 - `restart-pending.json` / `restart-armed.json` / `restart-launched.json`: markers;
@@ -110,19 +110,19 @@ If the client does not come back, read `relaunch.log` and start `DeepSeek Harnes
 
 Install as a bundle in the profile (a `link:` dependency plus `dsh.profile.bundles`, like `dsh-approval-brief`):
 
-1. Add this checkout to the profile's `package.json` dependencies under the package name `dsh-session-better-toolbar`:
+1. Add this checkout to the profile's `package.json` dependencies under the package name `dsh-session-bettertoolbar`:
 
    ```json
    {
      "dependencies": {
-       "dsh-session-better-toolbar": "link:<absolute path to this checkout>"
+       "dsh-session-bettertoolbar": "link:<absolute path to this checkout>"
      }
    }
    ```
 
-2. Add `dsh-session-better-toolbar` to the `dsh.profile.bundles` array;
+2. Add `dsh-session-bettertoolbar` to the `dsh.profile.bundles` array;
 3. restart DSH once so it loads. Afterwards a page refresh picks up code changes.
 
 ## Uninstall
 
-Remove the package (`dsh-session-better-toolbar`) from the profile's `package.json` dependencies and `dsh.profile.bundles`, delete `node_modules/dsh-session-better-toolbar`, and restart DSH.
+Remove the package (`dsh-session-bettertoolbar`) from the profile's `package.json` dependencies and `dsh.profile.bundles`, delete `node_modules/dsh-session-bettertoolbar`, and restart DSH.

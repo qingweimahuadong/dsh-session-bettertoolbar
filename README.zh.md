@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-包名：`dsh-session-better-toolbar`。
+包名：`dsh-session-bettertoolbar`。
 
 在 DSH Desktop 的 Windows 标题栏里、系统最小化按钮左侧，加三个 Windows 风格的按钮：**查找**、**刷新**、**重启**。
 
@@ -98,7 +98,7 @@
 
 ## 数据与日志
 
-`<profile>/data/dsh-session-better-toolbar/`（目录名取自宿主代码里的插件名）：
+`<profile>/data/dsh-session-bettertoolbar/`（目录名取自宿主代码里的插件名）：
 
 - `boot.log`：宿主启动、路由注册、重启请求；
 - `restart-pending.json` / `restart-armed.json` / `restart-launched.json`：重启标记；
@@ -110,19 +110,19 @@
 
 作为 bundle 安装到 profile（和 `dsh-approval-brief` 一样用 `link:` 依赖 + `dsh.profile.bundles`）：
 
-1. 在 profile 的 `package.json` 依赖里加入本仓库目录，包名用 `dsh-session-better-toolbar`：
+1. 在 profile 的 `package.json` 依赖里加入本仓库目录，包名用 `dsh-session-bettertoolbar`：
 
    ```json
    {
      "dependencies": {
-       "dsh-session-better-toolbar": "link:<本仓库目录的绝对路径>"
+       "dsh-session-bettertoolbar": "link:<本仓库目录的绝对路径>"
      }
    }
    ```
 
-2. 把 `dsh-session-better-toolbar` 加进 `dsh.profile.bundles` 数组；
+2. 把 `dsh-session-bettertoolbar` 加进 `dsh.profile.bundles` 数组；
 3. 重启一次 DSH 让它加载；之后改代码刷新页面即可生效。
 
 ## 卸载
 
-从 profile 的 `package.json` 依赖和 `dsh.profile.bundles` 里删掉本包（`dsh-session-better-toolbar`），删除 `node_modules/dsh-session-better-toolbar`，重启 DSH。
+从 profile 的 `package.json` 依赖和 `dsh.profile.bundles` 里删掉本包（`dsh-session-bettertoolbar`），删除 `node_modules/dsh-session-bettertoolbar`，重启 DSH。

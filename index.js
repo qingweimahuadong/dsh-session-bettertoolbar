@@ -1,5 +1,5 @@
 /**
- * dsh-session-better-toolbar —— 宿主半区
+ * dsh-session-bettertoolbar —— 宿主半区
  *
  * 职责：给浏览器半区的「重启」按钮提供三件事：
  *   1. 桌面能力检测（只有 DSH Desktop 才允许重启）；
@@ -18,8 +18,8 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const PLUGIN = 'dsh-session-better-toolbar'
-const ROUTE = '/session-better-toolbar'
+const PLUGIN = 'dsh-session-bettertoolbar'
+const ROUTE = '/session-bettertoolbar'
 const PENDING = 'restart-pending.json'
 const ARMED = 'restart-armed.json'
 const LAUNCHED = 'restart-launched.json'
@@ -302,7 +302,7 @@ function registerRoutes(ctx, webServer) {
       sendJson(res, 405, { ok: false })
       return
     }
-    if (String(req.headers['x-dsh-session-better-toolbar'] ?? '') !== '1') {
+    if (String(req.headers['x-dsh-session-bettertoolbar'] ?? '') !== '1') {
       sendJson(res, 403, { ok: false, message: '缺少确认头' })
       return
     }
