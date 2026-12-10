@@ -66,6 +66,7 @@ window.__ModuleLoader__.load({
         placeholder: '在对话中查找',
         idle: '输入内容开始查找',
         empty: '没有找到',
+        noArea: '没找到对话区域：请把对话窗口切到前台、关掉设置面板后再试。',
         prev: '上一处（Shift+Enter）',
         next: '下一处（Enter）',
         close: '关闭查找（Esc）',
@@ -78,6 +79,7 @@ window.__ModuleLoader__.load({
         placeholder: 'Find in conversation',
         idle: 'Type to search',
         empty: 'No matches',
+        noArea: 'Conversation area not found: bring the chat window to the front and close any settings panel, then try again.',
         prev: 'Previous match (Shift+Enter)',
         next: 'Next match (Enter)',
         close: 'Close find (Esc)',
@@ -114,6 +116,12 @@ window.__ModuleLoader__.load({
       '[data-chat-history]',
       '[data-chat-announcer]',
       '[data-window-drag]',
+      '[data-tool]',
+      '[data-tool-call]',
+      '[data-tool-result]',
+      '[data-reasoning]',
+      '[class*="reasoning"]',
+      '[class*="thinking"]',
       'mark[data-dsrr-find]',
       '.sr-only',
       '.katex-mathml',
@@ -601,7 +609,29 @@ window.__ModuleLoader__.load({
         console.warn(LOG + ' 查找根定位失败:', error)
         return null
       }
-      return best
+      if (best !== null) return best
+      // 有的 DSH 版本不渲染 [data-conversation-content]：直接退到消息流/滚动区。
+      try {
+        for (const selector of ['[data-chat-flow]', '[data-conversation-scroll]', '[data-turn]']) {
+          let candidateBest = null
+          let candidateArea = 0
+          for (const candidate of document.querySelectorAll(selector)) {
+            if (!(candidate instanceof HTMLElement)) continue
+            if (candidate.closest(FIND_OTHER_REGIONS) !== null) continue
+            if (!elementIsVisible(candidate)) continue
+            const rect = candidate.getBoundingClientRect()
+            const area = rect.width * rect.height
+            if (area > candidateArea) {
+              candidateArea = area
+              candidateBest = candidate
+            }
+          }
+          if (candidateBest !== null) return candidateBest
+        }
+      } catch (error) {
+        console.warn(LOG + ' 查找根兜底定位失败:', error)
+      }
+      return null
     }
 
     /** 在对话根内部收紧到消息流；没有标准结构时退回整个 content 根。 */
@@ -1081,6 +1111,10 @@ window.__ModuleLoader__.load({
       }
       findRoot = findConversationRoot()
       findArea = resolveFindArea(findRoot)
+      if (findRoot === null && window.__dsrrNoAreaShown !== true) {
+        window.__dsrrNoAreaShown = true
+        showToast(T.noArea, 'error')
+      }
       if (findArea !== null) {
         const result = collectFindMatches(findArea, findQuery)
         findHits = result.hits
