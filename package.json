@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-bettertoolbar",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "A session toolbar in the DSH Desktop Windows titlebar: refresh, restart, and an in-conversation find bar that highlights every match and jumps between them. 在 DSH Desktop 标题栏加一个会话工具栏：刷新、重启，以及在当前对话里查找文字——全部命中高亮，可逐个跳转。",
   "type": "module",
   "license": "MIT",
