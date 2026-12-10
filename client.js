@@ -659,7 +659,9 @@ window.__ModuleLoader__.load({
         /* matches 失败就当不匹配 */
       }
       if (element.isContentEditable === true) return true
-      if (!elementIsVisible(element)) return true
+      // 不能用 checkVisibility/getClientRects 过滤：DSH 对消息行用了
+      // content-visibility，屏幕外的消息会被判成"不可见"，于是整段对话搜不到。
+      // 只跳过明确隐藏的节点（[hidden]、aria-hidden、sr-only 等，见 FIND_SKIP_SELECTOR）。
       return false
     }
 
