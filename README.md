@@ -91,10 +91,12 @@ Restart does not modify DSH itself: the desktop app exposes no restart IPC to th
 
 ## Requirements
 
-- DSH Desktop 0.2.2-rc.1 to 0.2.x on Windows 10/11.
+- DSH Desktop 0.2.2-rc.1 through 0.3.x on Windows 10/11 (`engines.dsh: >=0.2.2-rc.1 <0.4.0-0`); verified on 0.3.0-rc.4.
 - The buttons and the find bar only render in the Windows caption row (`data-windows-titlebar`); they are hidden under `dsh web` or a normal browser.
 - Find's CSS highlighting needs Chromium 105+ (the bundled Electron 44 / Chromium 152 qualifies); older browsers fall back to `<mark>`.
 - Find-bar copy follows the interface language (Chinese / English).
+
+DSH 0.3.0-rc.4 only makes the Bash tool's `description` optional at execution and updates terminal cards for that case. This plugin reads the Windows titlebar and conversation DOM and does not depend on the Bash schema, so no code or settings migration was needed.
 
 ## Data and logs
 
