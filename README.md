@@ -1,5 +1,7 @@
 # BetterToolbar
 
+> **v0.2.7 · DSH 0.3.0-rc.5 revalidation (2026-12-25):** the Host and client bundles load as active on DSH Desktop 0.3.0-rc.5 and the Windows toolbar is present. No API or DOM selector change was required; the existing `>=0.2.2-rc.1 <0.4.0-0` range accepts rc.5.
+
 English | [中文](README.zh.md)
 
 Package name: `dsh-session-bettertoolbar`.
