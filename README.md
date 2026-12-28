@@ -1,6 +1,6 @@
 # BetterToolbar
 
-> **v0.2.7 · DSH 0.3.0-rc.5 revalidation (2026-12-25):** the Host and client bundles load as active on DSH Desktop 0.3.0-rc.5 and the Windows toolbar is present. No API or DOM selector change was required; the existing `>=0.2.2-rc.1 <0.4.0-0` range accepts rc.5.
+> **v0.2.8 · DSH 0.4.0-rc.1 adaptation (2026-12-28):** supported range is now `engines.dsh: ^0.4.0-rc.1`. The DSH 0.4 client still exposes the Windows titlebar and conversation DOM anchors used by this plugin; the Host/client bundles load on the new version.
 
 English | [中文](README.zh.md)
 

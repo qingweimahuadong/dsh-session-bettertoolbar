@@ -1,6 +1,6 @@
 # 会话工具栏（BetterToolbar）
 
-> **v0.2.7 · DSH 0.3.0-rc.5 复核（2026-12-25）：** Host 与客户端 bundle 在 DSH Desktop 0.3.0-rc.5 上活跃加载，Windows 标题栏工具栏可用；无需修改 API 或 DOM 选择器，原 `>=0.2.2-rc.1 <0.4.0-0` 范围接受 rc.5。
+> **v0.2.8 · DSH 0.4.0-rc.1 适配（2026-12-28）：** 支持范围改为 `engines.dsh: ^0.4.0-rc.1`；DSH 0.4 客户端仍提供本插件使用的 Windows 标题栏与会话内容 DOM 锚点。
 
 [English](README.md) | 中文
 
