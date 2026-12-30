@@ -367,7 +367,7 @@ function registerRoutes(ctx, webServer) {
     sendJson(res, 200, {
       ok: true,
       plugin: PLUGIN,
-      version: '0.1.0',
+      version: '0.2.9',
       desktop: info.desktop,
       exe: info.exe,
       mainPid: info.mainPid,

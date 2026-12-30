@@ -1,6 +1,6 @@
 # 会话工具栏（BetterToolbar）
 
-> **v0.2.8 · DSH 0.4.0-rc.1 适配（2026-12-28）：** 支持范围改为 `engines.dsh: ^0.4.0-rc.1`；DSH 0.4 客户端仍提供本插件使用的 Windows 标题栏与会话内容 DOM 锚点。
+> **v0.2.9 · DSH 0.4.0-rc.2 适配（2026-12-31）：** 支持范围改为 `engines.dsh: ^0.4.0-rc.2`；DSH 0.4.0-rc.2 客户端仍提供本插件使用的 Windows 标题栏与会话内容 DOM 锚点。
 
 [English](README.md) | 中文
 
@@ -93,12 +93,12 @@
 
 ## 要求
 
-- DSH Desktop 0.2.2-rc.1 ～ 0.3.x，Windows 10/11（`engines.dsh: >=0.2.2-rc.1 <0.4.0-0`）；已在 0.3.0-rc.4 复核。
+- DSH Desktop `^0.4.0-rc.2`，Windows 10/11（`engines.dsh: ^0.4.0-rc.2`）；已在 0.4.0-rc.2 复核。
 - 按钮和查找条只出现在 Windows 标题栏（`data-windows-titlebar`）；`dsh web` 或普通浏览器里不显示。
 - 查找的 CSS 高亮需要 Chromium 105+（DSH Desktop 自带的 Electron 44 / Chromium 152 满足）；更老的浏览器自动走 `<mark>` 降级。
 - 查找条文案跟随界面语言（中文 / English）。
 
-DSH 0.3.0-rc.4 只调整了 Bash 工具（执行时允许省略 `description`）及其终端卡片显示。本插件读取的是 Windows 标题栏与对话区 DOM，不依赖 Bash 参数结构，无需改代码或迁移配置。
+DSH 0.4.0-rc.2 只调整新建文本文件的默认权限与部分回合的分叉按钮显示。本插件读取的是 Windows 标题栏与对话区 DOM，无需改代码或迁移配置。
 
 ## 数据与日志
 
